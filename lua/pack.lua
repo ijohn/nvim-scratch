@@ -6,6 +6,7 @@ vim.pack.add({
     "https://github.com/neovim/nvim-lspconfig",
     "https://github.com/tpope/vim-fugitive",
     "https://github.com/smart-splits-nvim/smart-splits.nvim",
+    "https://github.com/adriankarlen/smart-splits-backend-herdr",
     "https://github.com/stevearc/conform.nvim",
 })
 
@@ -106,7 +107,10 @@ vim.keymap.set("n", "<leader>gd", "<cmd>Gvdiffsplit<CR>", { desc = "Git diff spl
 
 --- smart-splits ---
 local SmartSplit = require("smart-splits")
-SmartSplit.setup({ move = { at_edge = "stop" } })
+SmartSplit.setup({
+    move = { at_edge = "stop" },
+    mux = { backend = "smart-splits-backend-herdr" },
+})
 
 vim.keymap.set('n', '<C-h>', SmartSplit.move_cursor_left)
 vim.keymap.set('n', '<C-j>', SmartSplit.move_cursor_down)
